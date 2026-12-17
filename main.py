@@ -30,6 +30,11 @@ def main() -> int:
         raise ValueError(f"entry is {len(ENTRY)} characters; limit is 180")
     if ENTRY != ENTRY.strip():
         raise ValueError("entry must not have leading/trailing whitespace")
+    # Method check: 100g:500g is the stated 1:5 concentrate, so the
+    # 1:2 dilution (not a weaker ratio) is what lands at drinking
+    # strength; tabs or double spaces would waste the 180-char budget.
+    if "\t" in ENTRY or "  " in ENTRY:
+        raise ValueError("entry must use single spaces only")
     for part in REQUIRED:
         if part not in ENTRY:
             raise ValueError(f"entry is missing required part: {part}")
